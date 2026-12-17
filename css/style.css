@@ -1,0 +1,158 @@
+/* ===== WARNA TEMA KRIPIKITA ===== */
+:root {
+  --brand: #e2711d;
+  --brand-dark: #b8540f;
+  --brand-subtle: #fff3e0;
+}
+
+[data-bs-theme="dark"] {
+  --brand-subtle: #2b1d10;
+}
+
+body {
+  font-family: "Poppins", system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 70px;
+}
+
+.text-brand { color: var(--brand) !important; }
+.bg-brand { background-color: var(--brand) !important; color: #fff; }
+.bg-brand-subtle { background-color: var(--brand-subtle) !important; }
+
+.btn-brand {
+  background-color: var(--brand);
+  border-color: var(--brand);
+  color: #fff;
+}
+.btn-brand:hover,
+.btn-brand:focus,
+.btn-brand:active {
+  background-color: var(--brand-dark) !important;
+  border-color: var(--brand-dark) !important;
+  color: #fff !important;
+}
+
+.navbar .nav-link.active { color: var(--brand) !important; }
+.pagination .page-item.active .page-link {
+  background-color: var(--brand);
+  border-color: var(--brand);
+}
+.pagination .page-link { color: var(--brand); }
+.pagination .page-item.active .page-link { color: #fff; }
+
+/* ===== HERO ===== */
+.hero-img {
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  animation: melayang 4s ease-in-out infinite;
+}
+@keyframes melayang {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+/* ===== PRODUCT ===== */
+.product-card {
+  border-radius: 1.2rem;
+  overflow: hidden;
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+.product-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 1rem 2rem rgba(226, 113, 29, 0.2) !important;
+}
+.product-card .card-img-top {
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+.product-card .harga {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--brand);
+}
+
+/* ===== GALLERY ===== */
+.gallery-carousel { max-width: 720px; }
+.gallery-carousel .carousel-item img {
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+/* ===== ABOUT ME (anggota kelompok) ===== */
+.member-card {
+  border-radius: 1.2rem;
+  transition: transform 0.25s;
+}
+.member-card:hover { transform: translateY(-5px); }
+.avatar {
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  font-weight: 700;
+  color: #fff;
+  background: linear-gradient(135deg, #ffb347, var(--brand));
+  box-shadow: 0 0.5rem 1rem rgba(226, 113, 29, 0.3);
+}
+
+/* ===== LOGIN ===== */
+.login-page {
+  background: linear-gradient(135deg, #ffe0b2 0%, #ffb74d 50%, #e2711d 100%);
+  position: relative;
+  overflow-x: hidden;
+}
+[data-bs-theme="dark"] .login-page {
+  background: linear-gradient(135deg, #1e140b 0%, #3a2410 60%, #6b3510 100%);
+}
+.login-box {
+  max-width: 900px;
+  width: 100%;
+  position: relative;
+  z-index: 1;
+  animation: muncul 0.6s ease-out;
+}
+@keyframes muncul {
+  from { opacity: 0; transform: translateY(25px) scale(0.98); }
+  to { opacity: 1; transform: none; }
+}
+.login-side {
+  background: url("../img/login-bg.jpg") center / cover no-repeat;
+  min-height: 520px;
+}
+.login-side-overlay {
+  background: linear-gradient(to top, rgba(90, 40, 5, 0.85), rgba(90, 40, 5, 0.1));
+}
+.login-page .form-control:focus,
+.login-page .form-check-input:focus {
+  border-color: var(--brand);
+  box-shadow: 0 0 0 0.25rem rgba(226, 113, 29, 0.25);
+}
+.login-page .form-check-input:checked {
+  background-color: var(--brand);
+  border-color: var(--brand);
+}
+.logo-bounce { animation: melayang 3s ease-in-out infinite; }
+
+/* hiasan bulatan di background login */
+.blob {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.25);
+  filter: blur(2px);
+  animation: melayang 6s ease-in-out infinite;
+}
+.blob-1 { width: 220px; height: 220px; top: -60px; left: -60px; }
+.blob-2 { width: 140px; height: 140px; bottom: 8%; right: 6%; animation-delay: 1s; }
+.blob-3 { width: 90px; height: 90px; top: 20%; right: 18%; animation-delay: 2s; }
+
+/* ===== DARK MODE ===== */
+[data-bs-theme="dark"] #aboutme a.text-dark,
+[data-bs-theme="dark"] footer .text-dark {
+  color: var(--bs-body-color) !important;
+}
