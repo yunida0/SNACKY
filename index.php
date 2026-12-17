@@ -175,9 +175,9 @@ function ambil_varian($nama, $varian_khusus, $varian_default)
       <div class="row row-cols-1 row-cols-md-3 g-4 justify-content-center">
         <?php
         $anggota = [
-          ["nama" => "Yunida Aulia Khoirun Nisa", "nim" => "A11.2025.16194"],
+          ["nama" => "Yunida Aulia Khoirun Nisa", "nim" => "A11.2025.16194", "foto" => "img/yunida.jpg"],
           ["nama" => "Miftachul Jannah Wigno Febriyani", "nim" => "A11.2025.16168"],
-          ["nama" => "Rahmawati", "nim" => "A11.2025.16592"],
+          ["nama" => "Rahmawati", "nim" => "A11.2025.16592", "foto" => "img/rahmawati.jpg", "posisi" => "center 30%"],
         ];
         foreach ($anggota as $a) {
           //ambil huruf depan nama untuk avatar
@@ -186,7 +186,11 @@ function ambil_varian($nama, $varian_khusus, $varian_default)
         ?>
           <div class="col">
             <div class="card h-100 border-0 shadow-sm member-card p-4">
-              <div class="avatar mx-auto mb-3"><?= $inisial ?></div>
+              <?php if (!empty($a["foto"])) { ?>
+                <img src="<?= e($a["foto"]) ?>" alt="<?= e($a["nama"]) ?>" class="avatar avatar-img mx-auto mb-3"<?= !empty($a["posisi"]) ? ' style="object-position: ' . e($a["posisi"]) . '"' : '' ?>>
+              <?php } else { ?>
+                <div class="avatar mx-auto mb-3"><?= $inisial ?></div>
+              <?php } ?>
               <h5 class="fw-bold mb-1"><?= e($a["nama"]) ?></h5>
               <p class="text-body-secondary mb-0"><?= e($a["nim"]) ?></p>
             </div>

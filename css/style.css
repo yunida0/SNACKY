@@ -100,6 +100,10 @@ html {
   background: linear-gradient(135deg, #ffb347, var(--brand));
   box-shadow: 0 0.5rem 1rem rgba(226, 113, 29, 0.3);
 }
+.avatar-img {
+  object-fit: cover;
+  object-position: center top;
+}
 
 /* ===== LOGIN ===== */
 .login-page {
