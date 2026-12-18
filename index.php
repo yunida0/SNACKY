@@ -176,7 +176,7 @@ function ambil_varian($nama, $varian_khusus, $varian_default)
         <?php
         $anggota = [
           ["nama" => "Yunida Aulia Khoirun Nisa", "nim" => "A11.2025.16194", "foto" => "img/yunida.jpg"],
-          ["nama" => "Miftachul Jannah Wigno Febriyani", "nim" => "A11.2025.16168"],
+          ["nama" => "Miftachul Jannah Wigno Febriyani", "nim" => "A11.2025.16168", "foto" => "img/miftachul.jpg", "posisi" => "center 15%"],
           ["nama" => "Rahmawati", "nim" => "A11.2025.16592", "foto" => "img/rahmawati.jpg", "posisi" => "center 30%"],
         ];
         foreach ($anggota as $a) {
